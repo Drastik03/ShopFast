@@ -1,0 +1,36 @@
+﻿img[alt="ShopFast API Banner"] {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 auto;
+    border-radius: 0;
+    box-shadow: none;
+}
+/* Encabezado Swagger */
+.swagger-section #header {
+    background-color: #2CA8FF !important;
+}
+
+/* Barra superior ajustada para pegarla al banner */
+.swagger-ui .topbar {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 4px 16px !important;
+    margin: 0 !important;
+    background-color: #051E2F !important;
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 12px !important; 
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08); 
+    z-index: 1000;
+}
+
+/* Ajuste del banner para que no genere espacio extra */
+.swagger-banner {
+    width: 100%;
+    height: auto;
+    display: block;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+

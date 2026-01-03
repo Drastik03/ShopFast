@@ -1,0 +1,135 @@
+﻿<svg width="1200" height="120" viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg">
+	<!-- Definiciones -->
+	<defs>
+		<!-- Gradiente principal - Tonos azul-verde -->
+		<linearGradient id="mainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+			<stop offset="0%" style="stop-color:#4f46e5;stop-opacity:1" />
+			<stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
+		</linearGradient>
+
+		<!-- Gradiente para el texto -->
+		<linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="50%">
+			<stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+			<stop offset="100%" style="stop-color:#e0e7ff;stop-opacity:1" />
+		</linearGradient>
+
+		<!-- Patrón de rejilla -->
+		<pattern id="gridPattern" width="10" height="10" patternUnits="userSpaceOnUse">
+			<path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+		</pattern>
+
+		<!-- Filtro de sombra -->
+		<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+			<feDropShadow dx="0" dy="2" stdDeviation="5" flood-color="rgba(0,0,0,0.3)"/>
+		</filter>
+
+		<!-- Animaciones -->
+		<style>
+			.pulse {
+			animation: pulse 2s infinite;
+			}
+
+			.shimmer {
+			animation: shimmer 3s infinite;
+			}
+
+			.float1 {
+			animation: float 6s ease-in-out infinite;
+			}
+
+			.float2 {
+			animation: float 6s ease-in-out infinite;
+			animation-delay: 2s;
+			}
+
+			.float3 {
+			animation: float 6s ease-in-out infinite;
+			animation-delay: 4s;
+			}
+
+			@keyframes pulse {
+			0%, 100% {
+			transform: scale(1);
+			opacity: 0.8;
+			}
+			50% {
+			transform: scale(1.05);
+			opacity: 1;
+			}
+			}
+
+			@keyframes shimmer {
+			0% { transform: translateX(-100px); opacity: 0; }
+			50% { opacity: 1; }
+			100% { transform: translateX(100px); opacity: 0; }
+			}
+
+			@keyframes float {
+			0%, 100% {
+			transform: translateY(0px) rotate(0deg);
+			opacity: 0.7;
+			}
+			50% {
+			transform: translateY(-10px) rotate(180deg);
+			opacity: 1;
+			}
+			}
+		</style>
+	</defs>
+
+	<!-- Fondo principal -->
+	<rect width="1200" height="120" fill="url(#mainGradient)"/>
+
+	<!-- Patrón de rejilla -->
+	<rect width="1200" height="120" fill="url(#gridPattern)" opacity="0.3"/>
+
+	<!-- Elementos flotantes -->
+	<circle cx="100" cy="25" r="8" fill="rgba(255,255,255,0.1)" class="float1"/>
+	<circle cx="1050" cy="80" r="12" fill="rgba(255,255,255,0.1)" class="float2"/>
+	<circle cx="950" cy="35" r="6" fill="rgba(255,255,255,0.1)" class="float3"/>
+
+	<!-- Contenedor del logo y texto -->
+	<g transform="translate(600, 60)">
+
+		<!-- Círculo del icono - ahora a la izquierda del texto -->
+		<circle cx="-120" cy="0" r="20" fill="rgba(255,255,255,0.2)" class="pulse" style="backdrop-filter: blur(10px);"/>
+
+
+		<!-- Icono de carrito de compras - lado izquierdo -->
+		<g transform="translate(-120, 0)">
+			<path d="M-8 -6 L-8 -9 C-8 -9.9 -7.1 -10.5 -6 -10.5 L6 -10.5 C7.1 -10.5 8 -9.9 8 -9 L8 -6 L11 -6 C11.4 -6 11.7 -5.7 11.7 -5.3 S11.4 -4.5 11 -4.5 L10.4 -4.5 L10.4 6.8 C10.4 7.6 9.7 8.3 8.8 8.3 L-8.8 8.3 C-9.7 8.3 -10.4 7.6 -10.4 6.8 L-10.4 -4.5 L-11 -4.5 C-11.4 -4.5 -11.7 -4.8 -11.7 -5.3 S-11.4 -6 -11 -6 L-8 -6 Z M-6 -9 L-6 -6 L6 -6 L6 -9 L-6 -9 Z M-8.8 -4.5 L-8.8 6.8 L8.8 6.8 L8.8 -4.5 L-8.8 -4.5 Z"
+				  fill="white" transform="scale(0.85)"/>
+			<path d="M-4.8 -1.5 L-4.8 5.3 L-3.2 5.3 L-3.2 -1.5 L-4.8 -1.5 Z M1.6 -1.5 L1.6 5.3 L3.2 5.3 L3.2 -1.5 L1.6 -1.5 Z"
+				  fill="white" transform="scale(0.85)"/>
+		</g>
+	
+		<!-- Texto principal "ShopFast" - centrado -->
+		<text x="0" y="8" text-anchor="middle"
+			  font-family="Arial, sans-serif"
+			  font-size="42"
+			  font-weight="900"
+			  letter-spacing="-1px"
+			  fill="url(#textGradient)"
+			  filter="url(#shadow)">ShopFast</text>
+
+		<!-- Línea decorativa -->
+		<rect x="-25" y="18" width="50" height="2" rx="1" class="shimmer">
+			<animate attributeName="fill"
+					 values="rgba(255,255,255,0);rgba(255,255,255,1);rgba(255,255,255,0)"
+					 dur="3s"
+					 repeatCount="indefinite"/>
+		</rect>
+
+		<!-- Subtítulo -->
+		<text x="0" y="32" text-anchor="middle"
+			  font-family="Arial, sans-serif"
+			  font-size="14"
+			  font-weight="300"
+			  letter-spacing="1px"
+			  fill="rgba(255,255,255,0.9)">API DOCUMENTATION</text>
+	</g>
+
+	<!-- Efectos adicionales de brillo -->
+	<ellipse cx="250" cy="30" rx="80" ry="12" fill="rgba(255,255,255,0.1)" opacity="0.5"/>
+	<ellipse cx="950" cy="90" rx="70" ry="10" fill="rgba(255,255,255,0.1)" opacity="0.3"/>
+</svg>
